@@ -1,3 +1,4 @@
+<!-- sidebar.vue -->
 <template>
   <div class="fixed left-0 top-0 w-64 h-full shadow-lg border-r border-gray-200 flex flex-col" style="background-color: #F6FAFC;">
     <!-- Logo Section -->
@@ -25,36 +26,74 @@
       <nav class="p-6">
         <!-- Main Menu Items -->
         <div class="space-y-1">
-          <a href="#" class="flex items-center px-4 py-3 text-gray-700 bg-white hover:bg-gray-50 rounded-lg border border-gray-300">
+          <a 
+            href="#" 
+            @click.prevent="navigate('dashboard')"
+            :class="isActive('dashboard') ? 'flex items-center px-4 py-3 text-gray-700 bg-white border border-gray-300 rounded-lg' : 'flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg'"
+          >
             <Home class="w-5 h-5 mr-3" />
             <span class="font-bold">Dashboard</span>
           </a>
-          <a href="#" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg">
+          
+          <a 
+            href="#" 
+            @click.prevent="navigate('projects')"
+            :class="isActive('projects') ? 'flex items-center px-4 py-3 text-gray-700 bg-white border border-gray-300 rounded-lg' : 'flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg'"
+          >
             <Folder class="w-5 h-5 mr-3" />
             <span class="font-bold">Projects</span>
           </a>
+
+          <a 
+            href="#" 
+            @click.prevent="navigate('kanban')"
+            :class="isActive('kanban') ? 'flex items-center px-4 py-3 text-gray-700 bg-white border border-gray-300 rounded-lg' : 'flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg'"
+          >
+            <Trello class="w-5 h-5 mr-3" />
+            <span class="font-bold">Tasks</span>
+          </a>
           
-          <a href="#" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-200 rounded-lg">
+          <a 
+            href="#" 
+            @click.prevent="navigate('calendar')"
+            :class="isActive('calendar') ? 'flex items-center px-4 py-3 text-gray-700 bg-white border border-gray-300 rounded-lg' : 'flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg'"
+          >
             <Calendar class="w-5 h-5 mr-3" />
             <span class="font-bold">Calendar</span>
           </a>
           
-          <a href="#" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-200 rounded-lg">
+          <a 
+            href="#" 
+            @click.prevent="navigate('leave')"
+            :class="isActive('leave') ? 'flex items-center px-4 py-3 text-gray-700 bg-white border border-gray-300 rounded-lg' : 'flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg'"
+          >
             <Clock class="w-5 h-5 mr-3" />
             <span class="font-bold">Leave Management</span>
           </a>
           
-          <a href="#" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-200 rounded-lg">
+          <a 
+            href="#" 
+            @click.prevent="navigate('settings')"
+            :class="isActive('settings') ? 'flex items-center px-4 py-3 text-gray-700 bg-white border border-gray-300 rounded-lg' : 'flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg'"
+          >
             <Settings class="w-5 h-5 mr-3" />
             <span class="font-bold">Settings</span>
           </a>
           
-          <a href="#" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-200 rounded-lg">
+          <a 
+            href="#" 
+            @click.prevent="navigate('notification')"
+            :class="isActive('notification') ? 'flex items-center px-4 py-3 text-gray-700 bg-white border border-gray-300 rounded-lg' : 'flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg'"
+          >
             <Bell class="w-5 h-5 mr-3" />
             <span class="font-bold">Notification</span>
           </a>
           
-          <a href="#" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-200 rounded-lg">
+          <a 
+            href="#" 
+            @click.prevent="navigate('help')"
+            :class="isActive('help') ? 'flex items-center px-4 py-3 text-gray-700 bg-white border border-gray-300 rounded-lg' : 'flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg'"
+          >
             <HelpCircle class="w-5 h-5 mr-3" />
             <span class="font-bold">Help & Center</span>
           </a>
@@ -66,27 +105,47 @@
             Team Management
           </h3>
           <div class="space-y-1">
-            <a href="#" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-200 rounded-lg">
+            <a 
+              href="#" 
+              @click.prevent="navigate('performance')"
+              :class="isActive('performance') ? 'flex items-center px-4 py-3 text-gray-700 bg-white border border-gray-300 rounded-lg' : 'flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg'"
+            >
               <TrendingUp class="w-5 h-5 mr-3" />
               <span class="font-bold">Performance</span>
             </a>
             
-            <a href="#" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-200 rounded-lg">
+            <a 
+              href="#" 
+              @click.prevent="navigate('payrolls')"
+              :class="isActive('payrolls') ? 'flex items-center px-4 py-3 text-gray-700 bg-white border border-gray-300 rounded-lg' : 'flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg'"
+            >
               <DollarSign class="w-5 h-5 mr-3" />
               <span class="font-bold">Payrolls</span>
             </a>
             
-            <a href="#" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-200 rounded-lg">
+            <a 
+              href="#" 
+              @click.prevent="navigate('invoices')"
+              :class="isActive('invoices') ? 'flex items-center px-4 py-3 text-gray-700 bg-white border border-gray-300 rounded-lg' : 'flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg'"
+            >
               <FileText class="w-5 h-5 mr-3" />
               <span class="font-bold">Invoices</span>
             </a>
             
-            <a href="#" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-200 rounded-lg">
+            <a 
+              href="#" 
+              @click.prevent="navigate('employees')"
+              :class="isActive('employees') ? 'flex items-center px-4 py-3 text-gray-700 bg-white border border-gray-300 rounded-lg' : 'flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg'"
+            >
               <Users class="w-5 h-5 mr-3" />
               <span class="font-bold">Employees</span>
             </a>
             
-            <a href="#" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-200 rounded-lg">
+            <a 
+              href="#" 
+              @click.prevent="navigate('recruitment')"
+              :class="isActive('recruitment') ? 'flex items-center px-4 py-3 text-gray-700 bg-white border border-gray-300 rounded-lg' : 'flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg'"
+            >
               <UserPlus class="w-5 h-5 mr-3" />
               <span class="font-bold">Recruitment & Hiring</span>
             </a>
@@ -100,17 +159,29 @@
             List
           </h3>
           <div class="space-y-1">
-            <a href="#" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-200 rounded-lg">
+            <a 
+              href="#" 
+              @click.prevent="navigate('salary')"
+              :class="isActive('salary') ? 'flex items-center px-4 py-3 text-gray-700 bg-white border border-gray-300 rounded-lg' : 'flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg'"
+            >
               <DollarSign class="w-5 h-5 mr-3" />
               <span class="font-bold">Salary Information</span>
             </a>
             
-            <a href="#" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-200 rounded-lg">
+            <a 
+              href="#" 
+              @click.prevent="navigate('compensation')"
+              :class="isActive('compensation') ? 'flex items-center px-4 py-3 text-gray-700 bg-white border border-gray-300 rounded-lg' : 'flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg'"
+            >
               <BarChart3 class="w-5 h-5 mr-3" />
               <span class="font-bold">Compensation Breakdown</span>
             </a>
             
-            <a href="#" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-200 rounded-lg">
+            <a 
+              href="#" 
+              @click.prevent="navigate('project-data')"
+              :class="isActive('project-data') ? 'flex items-center px-4 py-3 text-gray-700 bg-white border border-gray-300 rounded-lg' : 'flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg'"
+            >
               <Database class="w-5 h-5 mr-3" />
               <span class="font-bold">Project-specific Data</span>
             </a>
@@ -191,7 +262,8 @@ import {
   UserPlus, 
   BarChart3, 
   Database,
-  ChevronDown
+  ChevronDown,
+  Trello
 } from 'lucide-vue-next'
 
 export default {
@@ -211,7 +283,30 @@ export default {
     UserPlus,
     BarChart3,
     Database,
-    ChevronDown
+    ChevronDown,
+    Trello
+  },
+  props: {
+    currentView: {
+      type: String,
+      default: 'dashboard'
+    }
+  },
+  emits: ['navigate'],
+  setup(props, { emit }) {
+    const navigate = (view) => {
+      console.log('Navigating to:', view) // Debug log
+      emit('navigate', view)
+    }
+
+    const isActive = (view) => {
+      return props.currentView === view
+    }
+
+    return {
+      navigate,
+      isActive
+    }
   }
 }
 </script>

@@ -266,6 +266,19 @@
           </div>
           
           <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Assignee</label>
+            <select
+              v-model="newTask.assignee"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500"
+            >
+              <option value="">Select an assignee</option>
+              <option v-for="person in availableAssignees" :key="person.name" :value="person.name">
+                {{ person.name }}
+              </option>
+            </select>
+          </div>
+          
+          <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">Due Date</label>
             <div class="relative">
               <input
@@ -300,6 +313,7 @@
 <script>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { Plus, MoreHorizontal, Calendar } from 'lucide-vue-next'
+import { useStore } from 'vuex'
 import KanbanTask from './kanbanTask.vue'
 
 export default {
@@ -311,130 +325,9 @@ export default {
     KanbanTask
   },
   setup() {
-    // Updated sample tasks data to match the image
-    const tasks = ref([
-      {
-        id: 1,
-        title: 'Writing an Article on AI Technology',
-        description: 'Write a 1000-word article discussing the latest adv...',
-        status: 'todo',
-        priority: 'Low',
-        statusLabel: 'Not Started',
-        assignees: [
-          { name: 'Sarah Wilson', avatar: 'https://d2v5dzhdg4zhx3.cloudfront.net/web-assets/images/storypages/short/linkedin-profile-picture-maker/dummy_image/thumb/004.webp' },
-          { name: 'John Doe', avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=32&h=32&fit=crop&crop=face' }
-        ],
-        dueDate: '25 Mar 2023',
-        comments: 5,
-        links: 2,
-        attachments: 3
-      },
-      {
-        id: 2,
-        title: 'Website Design for E-commerce Platform',
-        description: 'Design the layout for an e-commerce platform, ens...',
-        status: 'todo',
-        priority: 'Medium',
-        statusLabel: 'In Research',
-        assignees: [
-          { name: 'Mike Johnson', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=32&h=32&fit=crop&crop=face' }
-        ],
-        dueDate: '28 Mar 2023',
-        comments: 12,
-        links: 1,
-        attachments: 2
-      },
-      {
-        id: 3,
-        title: 'Social Media Campaign Planning',
-        description: 'Develop a social media campaign for the new prod...',
-        status: 'inProgress',
-        priority: 'High',
-        statusLabel: 'In Research',
-        assignees: [
-          { name: 'Emily Davis', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=32&h=32&fit=crop&crop=face' }
-        ],
-        dueDate: '30 Mar 2023',
-        comments: 8,
-        links: 1,
-        attachments: 2
-      },
-      {
-        id: 4,
-        title: 'Video Editing for Marketing Promo',
-        description: 'Edit a 3-minute promotional video for marketing...',
-        status: 'inProgress',
-        priority: 'Low',
-        statusLabel: 'On Track',
-        assignees: [
-          { name: 'David Brown', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=32&h=32&fit=crop&crop=face' }
-        ],
-        dueDate: '02 Apr 2023',
-        comments: 3,
-        links: 0,
-        attachments: 2
-      },
-      {
-        id: 5,
-        title: 'Customer Survey Analysis',
-        description: 'Analyze data from a recent customer survey and c...',
-        status: 'inProgress',
-        priority: 'Medium',
-        statusLabel: 'On Track',
-        assignees: [
-          { name: 'Lisa Anderson', avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=32&h=32&fit=crop&crop=face' }
-        ],
-        dueDate: '05 Apr 2023',
-        comments: 0,
-        links: 0,
-        attachments: 0
-      },
-      {
-        id: 6,
-        title: 'Mobile App Bug Fixing',
-        description: 'Identify and fix bugs in the mobile app, ensuring s...',
-        status: 'done',
-        priority: 'High',
-        statusLabel: 'Complete',
-        assignees: [
-          { name: 'Sarah Wilson', avatar: 'https://d2v5dzhdg4zhx3.cloudfront.net/web-assets/images/storypages/short/linkedin-profile-picture-maker/dummy_image/thumb/004.webp' }
-        ],
-        dueDate: '07 Apr 2023',
-        comments: 6,
-        links: 0,
-        attachments: 1
-      },
-      {
-        id: 7,
-        title: 'Content Creation for Blog',
-        description: 'Write three blog posts (500 words each) on t...',
-        status: 'done',
-        priority: 'Low',
-        statusLabel: 'Not Started',
-        assignees: [
-          { name: 'John Doe', avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=32&h=32&fit=crop&crop=face' }
-        ],
-        dueDate: '10 Apr 2023',
-        comments: 4,
-        links: 2,
-        attachments: 0
-      },
-      {
-        id: 8,
-        title: 'Client Presentation Design',
-        description: 'Design a PowerPoint presentation for a client pitch...',
-        status: 'done',
-        priority: 'Medium',
-        statusLabel: 'Not Started',
-        assignees: [
-          { name: 'Mike Johnson', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=32&h=32&fit=crop&crop=face' }
-        ],
-        dueDate: '12 Apr 2023',
-        comments: 0,
-        links: 0,
-        attachments: 0
-      }
-    ])
+    const store = useStore()
+    
+    // Use Vuex store for tasks
 
     const draggedTask = ref(null)
     
@@ -445,8 +338,19 @@ export default {
       title: '',
       description: '',
       priority: 'Medium',
-      dueDate: ''
+      dueDate: '',
+      assignee: ''
     })
+
+    // Available assignees for selection
+    const availableAssignees = ref([
+      { name: 'Sarah Wilson', avatar: 'https://d2v5dzhdg4zhx3.cloudfront.net/web-assets/images/storypages/short/linkedin-profile-picture-maker/dummy_image/thumb/004.webp' },
+      { name: 'John Doe', avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=32&h=32&fit=crop&crop=face' },
+      { name: 'Mike Johnson', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=32&h=32&fit=crop&crop=face' },
+      { name: 'Emily Davis', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=32&h=32&fit=crop&crop=face' },
+      { name: 'David Brown', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=32&h=32&fit=crop&crop=face' },
+      { name: 'Lisa Anderson', avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=32&h=32&fit=crop&crop=face' }
+    ])
 
     // Sort functionality
     const sortOrder = ref('') // '', 'asc', 'desc'
@@ -507,10 +411,10 @@ export default {
       })
     }
 
-    // Computed properties for filtered tasks
-    const todoTasks = computed(() => sortTasks(tasks.value.filter(task => task.status === 'todo')))
-    const inProgressTasks = computed(() => sortTasks(tasks.value.filter(task => task.status === 'inProgress')))
-    const doneTasks = computed(() => sortTasks(tasks.value.filter(task => task.status === 'done')))
+    // Computed properties for filtered tasks using Vuex store
+    const todoTasks = computed(() => sortTasks(store.getters.todoTasks))
+    const inProgressTasks = computed(() => sortTasks(store.getters.inProgressTasks))
+    const doneTasks = computed(() => sortTasks(store.getters.doneTasks))
 
     // Drag and drop handlers
     const handleDragStart = (task) => {
@@ -520,10 +424,10 @@ export default {
     const handleDrop = (event, newStatus) => {
       event.preventDefault()
       if (draggedTask.value) {
-        const taskIndex = tasks.value.findIndex(task => task.id === draggedTask.value.id)
-        if (taskIndex !== -1) {
-          tasks.value[taskIndex].status = newStatus
-        }
+        store.dispatch('updateTaskStatus', { 
+          taskId: draggedTask.value.id, 
+          status: newStatus 
+        })
         draggedTask.value = null
       }
     }
@@ -537,7 +441,8 @@ export default {
         title: '',
         description: '',
         priority: 'Medium',
-        dueDate: ''
+        dueDate: '',
+        assignee: ''
       }
     }
 
@@ -548,34 +453,16 @@ export default {
 
     const addTask = () => {
       if (newTask.value.title.trim()) {
-        const maxId = Math.max(...tasks.value.map(t => t.id), 0)
-        const statusLabel = getStatusLabel(newTaskStatus.value)
-        
-        // Format date for display
-        const formattedDate = newTask.value.dueDate ? 
-          new Date(newTask.value.dueDate).toLocaleDateString('en-GB', { 
-            day: '2-digit', 
-            month: 'short', 
-            year: 'numeric' 
-          }) : 'No due date'
-        
-        const task = {
-          id: maxId + 1,
+        const taskData = {
           title: newTask.value.title,
-          description: newTask.value.description || 'No description provided...',
+          description: newTask.value.description,
           status: newTaskStatus.value,
           priority: newTask.value.priority,
-          statusLabel: statusLabel,
-          assignees: [
-            { name: 'You', avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=32&h=32&fit=crop&crop=face' }
-          ],
-          dueDate: formattedDate,
-          comments: 0,
-          links: 0,
-          attachments: 0
+          dueDate: newTask.value.dueDate,
+          assignee: newTask.value.assignee
         }
         
-        tasks.value.push(task)
+        store.dispatch('addTask', taskData)
         closeAddTaskModal()
       }
     }
@@ -593,13 +480,6 @@ export default {
       }
     }
 
-    // Delete task functionality
-    const deleteTask = (taskId) => {
-      const taskIndex = tasks.value.findIndex(task => task.id === taskId)
-      if (taskIndex !== -1) {
-        tasks.value.splice(taskIndex, 1)
-      }
-    }
 
     // Sort functionality
     const toggleSortDropdown = () => {
@@ -644,13 +524,18 @@ export default {
       document.removeEventListener('click', handleClickOutsideSort)
     })
 
+    // Delete task function using Vuex
+    const deleteTask = (taskId) => {
+      store.dispatch('deleteTask', taskId)
+    }
+
     return {
-      tasks,
       todoTasks,
       inProgressTasks,
       doneTasks,
       showAddTaskModal,
       newTask,
+      availableAssignees,
       sortOrder,
       sortBy,
       showSortDropdown,

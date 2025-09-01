@@ -11,7 +11,8 @@
   "dependencies": {
     "@amcharts/amcharts5": "^5.9.0",
     "lucide-vue-next": "^0.400.0",
-    "vue": "^3.4.29"
+    "vue": "^3.4.29",
+    "vuex": "^4.0.2"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.0.4",
